@@ -20,20 +20,10 @@ def caminho_livre( tabuleiro, origem, destino) -> bool:
 
     #--- Calculo da direção do deslocamento (passo de -1, 0 ou 1)---
     #LINHA
-    if l2 > l1: 
-        passo_l = 1 #Está descendo no tabuleiro (aumenta o ídice da linha) 
-    elif l2 < l1: 
-        passo_l = -1 # Está subindo no tabuleiro (diminue o índice da linha)
-    else: 
-        passo_l = 0 # Continua na mesma linha (movimento horizontal)
+    passo_l = 1 if l2 > l1 else (-1 if l2 < l1 else 0)
 
     #COLUNA
-    if c2 > c1:
-        passo_c = 1 #Está indo para a direta (aumenta o indice da coluna)
-    elif c2 < c1:
-        passo_c = -1 #Está indo para a esquerda (dimunue o indice da coluna)
-    else:
-        passo_c = 0 #Está na mesma coluna (movimento vertical)
+    passo_c = 1 if c2 > c1 else (-1 if c2 < c1 else 0)
 
     #---Caminhada por casa no tabuleiro---
     # Define a primeira casa intermediária, pulando a casa de origem onde a peça está
@@ -111,4 +101,3 @@ def movimento_dama(tabuleiro, origem, destino,) -> bool:
 
 
 
-        

@@ -1,3 +1,7 @@
+PECAS_BRANCAS = "♔♕♖♗♘♙"
+PECAS_PRETAS = "♚♛♜♝♞♟"
+
+
 def movimento_peao(tabuleiro, origem, destino) -> bool:
     # onde esta o peao 
     linhainicial = origem[0]
@@ -10,12 +14,12 @@ def movimento_peao(tabuleiro, origem, destino) -> bool:
     # qual peao que é no tabuleiro
     peca = tabuleiro[linhainicial][colunainicial]
 
-    if peca.isupper():
+    if peca in PECAS_BRANCAS:
         # branco
-        direcao = -1
+        direcao = 1
     else:
         # preto
-        direcao = 1
+        direcao = -1
 
     # movimento normal
     if colunainicial == colunadestino:
@@ -24,7 +28,7 @@ def movimento_peao(tabuleiro, origem, destino) -> bool:
                 return True
 
     # movimento de começo, 2 casas
-    if peca.isupper():
+    if peca in PECAS_BRANCAS:
         # branco
         if linhainicial == 6:
             if colunainicial == colunadestino:
@@ -42,20 +46,20 @@ def movimento_peao(tabuleiro, origem, destino) -> bool:
                             return True
 
     # captura
-    if peca.isupper():
+    if peca in PECAS_BRANCAS:
         # branco
         if linhainicial - linhadestino == direcao:
             if colunainicial - colunadestino == 1 or colunainicial - colunadestino == -1:
                 if tabuleiro[linhadestino][colunadestino] != ".":
-                    if tabuleiro[linhadestino][colunadestino].islower():
+                    if tabuleiro[linhadestino][colunadestino] in PECAS_PRETAS:
                         return True
     else:
         # preto
         if linhainicial - linhadestino == direcao:
             if colunainicial - colunadestino == 1 or colunainicial - colunadestino == -1:
                 if tabuleiro[linhadestino][colunadestino] != ".":
-                    if tabuleiro[linhadestino][colunadestino].isupper():
+                    if tabuleiro[linhadestino][colunadestino] in PECAS_BRANCAS:
                         return True
     return False
 
-    
+
