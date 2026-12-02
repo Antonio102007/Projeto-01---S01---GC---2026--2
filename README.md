@@ -56,5 +56,5 @@ captura, validação e controle de turnos.
 
 - Integrante 1 – Renato
 - Integrante 2 – Antonio Carlos
-- Integrante 3 – Kauanny
+- Integrante 3 – Kauany
 - Integrante 4 – Álvaro
